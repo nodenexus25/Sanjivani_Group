@@ -21,7 +21,7 @@ const Navbar: React.FC = () => {
   const navLinks = [
     { name: 'Home', path: '/' },
     { name: 'About', path: '/about' },
-    { name: 'CSR', path: '/csr' },
+    { name: 'Sectors', path: '/sectors' },
     { name: 'Media', path: '/media' },
     { name: 'IT', path: '/digital-initiatives' },
     { name: 'Contact', path: '/contact' },
@@ -46,7 +46,7 @@ const Navbar: React.FC = () => {
               </motion.div>
               <div className="flex flex-col">
                 <span className={`font-black text-2xl leading-tight tracking-tighter transition-colors duration-300 ${isScrolled ? 'text-sanjivani-green' : 'text-white'}`}>SANJIVANI</span>
-                <span className={`text-[8px] tracking-[0.4em] uppercase font-black transition-colors duration-300 ${isScrolled ? 'text-gray-400' : 'text-white/60'}`}>Ultimate Group</span>
+                <span className={`text-[8px] tracking-[0.4em] uppercase font-black transition-colors duration-300 ${isScrolled ? 'text-gray-400' : 'text-white/60'}`}>Group</span>
               </div>
             </Link>
           </div>

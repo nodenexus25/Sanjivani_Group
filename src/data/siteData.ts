@@ -1,60 +1,58 @@
-import placeholderImage from '../assets/image_group.png';
-
 export const sectors = [
   {
     id: 'agriculture',
     title: 'Agriculture',
     description: 'Empowering farmers with modern techniques and ensuring fair returns.',
-    image: placeholderImage,
+    image: 'https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=800',
     details: 'Our foundation lies in agriculture, supporting thousands of farmers with guidance and sustainable practices.'
   },
   {
     id: 'education',
     title: 'Education',
     description: 'Sanjivani Group of Institutes provides world-class education from engineering to science.',
-    image: placeholderImage,
+    image: 'https://images.unsplash.com/photo-1523050335192-ce1de5577ff5?auto=format&fit=crop&q=80&w=800',
     details: 'From engineering to pharmaceutical research, our educational institutes are among the most preferred in the country.'
   },
   {
     id: 'pharma',
     title: 'Pharma',
     description: 'Developing high-quality active pharmaceutical ingredients for global healthcare.',
-    image: placeholderImage,
+    image: 'https://images.unsplash.com/photo-1532187863486-abf9d39d99c5?auto=format&fit=crop&q=80&w=800',
     details: 'Our pharma division focuses on producing essential ingredients for life-saving medicines with global standards.'
   },
   {
     id: 'milk-dairy',
     title: 'Milk & Dairy Products',
     description: 'Fresh and pure dairy products delivered to millions of homes.',
-    image: placeholderImage,
+    image: 'https://images.unsplash.com/photo-1550583724-125581f77833?auto=format&fit=crop&q=80&w=800',
     details: 'We maintain the highest standards of hygiene and nutrition in our dairy operations, supporting rural milk producers.'
   },
   {
     id: 'chemical-ethanol',
     title: 'Chemical & Ethanol',
     description: 'Major producer of industrial chemicals and fuel-grade ethanol.',
-    image: placeholderImage,
+    image: 'https://images.unsplash.com/photo-1532187863486-abf9d39d99c5?auto=format&fit=crop&q=80&w=800',
     details: 'Contributing significantly to India\'s renewable energy goals through large-scale ethanol production and industrial chemicals.'
   },
   {
     id: 'distillery-spirits',
     title: 'Distillery & Spirits',
     description: 'Highly reputed and well-managed production of quality spirits.',
-    image: placeholderImage,
+    image: 'https://images.unsplash.com/photo-1568213816046-0ee1c42bd559?auto=format&fit=crop&q=80&w=800',
     details: 'Our state-of-the-art distillery division maintains premium quality standards for various industrial and beverage applications.'
   },
   {
     id: 'banking-finance',
     title: 'Banking & Finance',
     description: 'Providing robust financial services to support rural and urban growth.',
-    image: placeholderImage,
+    image: 'https://images.unsplash.com/photo-1501167786227-4cba60f6d58f?auto=format&fit=crop&q=80&w=800',
     details: 'Offering a range of banking and financial solutions aimed at empowering local businesses and individuals.'
   },
   {
     id: 'it',
     title: 'Information Technology',
     description: 'Driving digital transformation with cutting-edge IT solutions.',
-    image: placeholderImage,
+    image: 'https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&q=80&w=800',
     details: 'Our IT division focuses on software development, digital platforms, and tech-driven efficiency across the group.'
   }
 ];

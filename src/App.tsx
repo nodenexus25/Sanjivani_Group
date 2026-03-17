@@ -5,7 +5,6 @@ import Layout from './layouts/Layout';
 import Home from './pages/Home';
 import About from './pages/About';
 import Sectors from './pages/Sectors';
-import CSR from './pages/CSR';
 import Media from './pages/Media';
 import Contact from './pages/Contact';
 import DigitalInitiatives from './pages/DigitalInitiatives';
@@ -22,7 +21,6 @@ function App() {
           <Route index element={<Home />} />
           <Route path="about" element={<About />} />
           <Route path="sectors" element={<Sectors />} />
-          <Route path="csr" element={<CSR />} />
           <Route path="media" element={<Media />} />
           <Route path="contact" element={<Contact />} />
           <Route path="digital-initiatives" element={<DigitalInitiatives />} />
