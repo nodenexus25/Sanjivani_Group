@@ -1,6 +1,10 @@
 import React from 'react';
 import { motion } from 'framer-motion';
 import { History, Target, Users, Award } from 'lucide-react';
+import BusinessBanner from '../components/BusinessBanner';
+import PageIntro from '../components/PageIntro';
+import { products } from '../data/siteData';
+import heroImage from '../assets/hero.png';
 
 const About: React.FC = () => {
   return (
@@ -11,25 +15,44 @@ const About: React.FC = () => {
       transition={{ duration: 0.5 }}
       className="flex flex-col w-full"
     >
-      {/* Page Header */}
-      <section className="bg-sanjivani-green py-32 text-white relative overflow-hidden">
-        <motion.div 
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.8 }}
-          className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10"
-        >
-          <h1 className="text-5xl md:text-7xl font-bold mb-8">Our Legacy</h1>
-          <p className="text-xl max-w-2xl text-green-100 font-light leading-relaxed">
-            Founded on the principles of co-operation and community growth, the Sanjivani Group has been a pillar of rural development for over 60 years.
-          </p>
-        </motion.div>
-        <div className="absolute top-0 right-0 w-1/2 h-full bg-white/5 skew-x-12 transform origin-right"></div>
-      </section>
+      <BusinessBanner image={heroImage} alt="Sanjivani Group corporate overview" />
+      <PageIntro
+        label="About"
+        title={
+          <>
+            A legacy of
+            <br />
+            responsible growth.
+          </>
+        }
+        description="We build businesses with long horizons, rooted in operational discipline, community partnerships, and a commitment to trust."
+      >
+        <div className="grid gap-4 sm:grid-cols-2">
+          {[
+            { icon: History, value: '1960', label: 'Registered legacy' },
+            { icon: Users, value: '32,000+', label: 'Members connected' },
+            { icon: Target, value: 'Diversified', label: 'Industrial platform' },
+            { icon: Award, value: 'Trusted', label: 'Reputation built over decades' },
+          ].map((item, index) => (
+            <motion.div
+              key={item.label}
+              initial={{ opacity: 0, y: 18 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45, delay: index * 0.06 }}
+              className="card-premium p-6"
+            >
+              <div className="mb-4 flex h-12 w-12 items-center justify-center rounded-2xl bg-sanjivani-light text-sanjivani-green">
+                <item.icon size={22} />
+              </div>
+              <div className="text-2xl font-black text-sanjivani-green">{item.value}</div>
+              <div className="mt-2 text-sm font-semibold text-gray-600">{item.label}</div>
+            </motion.div>
+          ))}
+        </div>
+      </PageIntro>
 
-      {/* History Section */}
-      <section className="py-32 bg-white">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-28 bg-white section-organic">
+        <div className="section-shell">
           <div className="flex flex-col lg:flex-row gap-20 items-center">
             <motion.div 
               initial={{ opacity: 0, x: -50 }}
@@ -47,10 +70,10 @@ const About: React.FC = () => {
               </p>
               <div className="grid grid-cols-2 gap-10">
                 <motion.div 
-                  whileHover={{ y: -5 }}
-                  className="flex items-start space-x-4 p-6 bg-sanjivani-light rounded-2xl"
+                  whileHover={{ y: -10 }}
+                  className="card-premium flex items-start space-x-4 p-8"
                 >
-                  <div className="p-3 bg-white text-sanjivani-green rounded-xl shadow-sm">
+                  <div className="p-3 bg-sanjivani-light text-sanjivani-green rounded-xl shadow-sm">
                     <History size={24} />
                   </div>
                   <div>
@@ -59,10 +82,10 @@ const About: React.FC = () => {
                   </div>
                 </motion.div>
                 <motion.div 
-                  whileHover={{ y: -5 }}
-                  className="flex items-start space-x-4 p-6 bg-sanjivani-light rounded-2xl"
+                  whileHover={{ y: -10 }}
+                  className="card-premium flex items-start space-x-4 p-8"
                 >
-                  <div className="p-3 bg-white text-sanjivani-green rounded-xl shadow-sm">
+                  <div className="p-3 bg-sanjivani-light text-sanjivani-green rounded-xl shadow-sm">
                     <Users size={24} />
                   </div>
                   <div>
@@ -83,7 +106,7 @@ const About: React.FC = () => {
                 <img 
                   src="https://images.unsplash.com/photo-1593113598332-cd288d649433?auto=format&fit=crop&q=80&w=800" 
                   alt="Factory" 
-                  className="rounded-[2.5rem] shadow-2xl relative z-10"
+                  className="rounded-[3rem] shadow-2xl relative z-10"
                 />
                 <div className="absolute -top-10 -right-10 w-40 h-40 bg-sanjivani-accent/10 rounded-full -z-0"></div>
                 <div className="absolute -bottom-10 -left-10 w-64 h-64 bg-sanjivani-green/5 rounded-[3rem] -z-0"></div>
@@ -93,9 +116,47 @@ const About: React.FC = () => {
         </div>
       </section>
 
+      {/* Image Gallery */}
+      <section className="py-28 bg-sanjivani-light section-organic">
+        <div className="section-shell">
+          <motion.h2 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="section-title text-center mx-auto mb-16"
+          >
+            Our Products Gallery
+          </motion.h2>
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+            {products.slice(0, 12).map((p, i) => (
+              <motion.div
+                key={`gallery-${p.id}`}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                whileHover={{ y: -10 }}
+                className="card-premium relative rounded-[20px] overflow-hidden bg-white"
+              >
+                <img 
+                  src={p.image} 
+                  alt={p.name} 
+                  className="w-full h-64 object-cover"
+                />
+                <div className="absolute inset-x-0 bottom-0 p-6 bg-gradient-to-t from-black/50 to-transparent">
+                  <div className="text-white text-[10px] uppercase tracking-[0.35em] font-black mb-2">{p.category}</div>
+                  <div className="text-white text-xl font-bold">{p.name}</div>
+                  <div className="text-white/80 text-sm line-clamp-2">{p.description}</div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Values Section */}
-      <section className="py-32 bg-sanjivani-light">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <section className="py-28 bg-white section-organic">
+        <div className="section-shell text-center">
           <motion.h2 
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -117,7 +178,7 @@ const About: React.FC = () => {
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.2 }}
                 whileHover={{ y: -10 }}
-                className="bg-white p-12 rounded-[2.5rem] shadow-sm hover:shadow-xl transition-all duration-300 group"
+                className="card-premium p-12 duration-300 group"
               >
                 <div className="w-20 h-20 bg-sanjivani-light text-sanjivani-green rounded-2xl flex items-center justify-center mx-auto mb-10 group-hover:bg-sanjivani-green group-hover:text-white transition-colors duration-300">
                   <value.icon size={36} />

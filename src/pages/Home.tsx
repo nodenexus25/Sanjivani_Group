@@ -1,14 +1,26 @@
-import React from 'react';
-import { ArrowRight, ChevronDown, Award, Rocket, Users, TrendingUp, Shield } from 'lucide-react';
-import { sectors } from '../data/siteData';
+import React, { useMemo, useState } from 'react';
+import { ArrowRight, Award, BarChart3, BriefcaseBusiness, Leaf, Scale, Shield, TrendingUp, Users } from 'lucide-react';
+import { news, products, sectors } from '../data/siteData';
 import { Link } from 'react-router-dom';
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { AnimatePresence, motion } from 'framer-motion';
 import founderImage from '../assets/image_group.png';
+import homeHeroImage from '../assets/h1.png';
+
+const NEWS_CATEGORIES = ['All', ...Array.from(new Set(news.map((n) => n.category)))];
 
 const Home: React.FC = () => {
-  const { scrollYProgress } = useScroll();
-  const y1 = useTransform(scrollYProgress, [0, 1], [0, -200]);
-  const opacity = useTransform(scrollYProgress, [0, 0.2], [1, 0]);
+  const [activeSectorId, setActiveSectorId] = useState(sectors[0]?.id ?? 'agriculture');
+  const activeSector = useMemo(() => {
+    return sectors.find((s) => s.id === activeSectorId) ?? sectors[0];
+  }, [activeSectorId]);
+  const activeProducts = useMemo(() => {
+    return products.filter((p) => p.sectorId === activeSectorId).slice(0, 6);
+  }, [activeSectorId]);
+  const [activeNewsCategory, setActiveNewsCategory] = useState<string>(NEWS_CATEGORIES[0] ?? 'All');
+  const filteredNews = useMemo(() => {
+    if (activeNewsCategory === 'All') return news;
+    return news.filter((n) => n.category === activeNewsCategory);
+  }, [activeNewsCategory]);
 
   return (
     <motion.div 
@@ -18,141 +30,217 @@ const Home: React.FC = () => {
       transition={{ duration: 0.5 }}
       className="flex flex-col w-full overflow-hidden"
     >
-      {/* Hero Section - Ultimate Version */}
-      <section className="relative h-screen flex items-center justify-center overflow-hidden bg-dark">
-        <motion.div 
-          style={{ y: y1 }}
-          className="absolute inset-0 z-0"
-        >
-          <div 
-            className="absolute inset-0 bg-cover bg-center bg-no-repeat scale-110" 
-            style={{ 
-              backgroundImage: "linear-gradient(rgba(8, 28, 21, 0.7), rgba(8, 28, 21, 0.8)), url('https://images.unsplash.com/photo-1500382017468-9049fed747ef?auto=format&fit=crop&q=80&w=1600')" 
-            }}
-          />
-        </motion.div>
+      <section className="relative overflow-hidden bg-[linear-gradient(180deg,#ffffff_0%,#f7f9f7_100%)] pt-32 pb-20">
+        <div className="absolute left-[-120px] top-[140px] w-[280px] h-[280px] rounded-full bg-sanjivani-accent/10 blur-3xl" />
+        <div className="absolute right-[-100px] top-10 w-[240px] h-[240px] rounded-full border border-sanjivani-accent/15" />
+        <div className="absolute right-[8%] bottom-[-40px] w-[180px] h-[180px] rounded-full bg-sanjivani-green/5 blur-3xl" />
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center text-white relative z-10">
-          <motion.div
-            initial={{ opacity: 0, scale: 0.9 }}
-            animate={{ opacity: 1, scale: 1 }}
-            transition={{ duration: 1, ease: "easeOut" }}
-          >
-            <motion.span 
-              initial={{ opacity: 0, y: 20 }}
+        <div className="section-shell relative z-10">
+          <div className="grid grid-cols-1 lg:grid-cols-[minmax(0,0.95fr)_minmax(0,1.1fr)] gap-12 items-center">
+            <motion.div
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              className="inline-block px-4 py-1.5 mb-6 text-xs font-bold tracking-[0.4em] uppercase border border-white/20 rounded-full bg-white/5 backdrop-blur-sm"
+              transition={{ duration: 0.7 }}
             >
-              Excellence Since 1960
-            </motion.span>
-            
-            <motion.h1 
+              <span className="inline-flex items-center rounded-full border border-sanjivani-accent/20 bg-white px-4 py-1.5 text-[10px] font-black uppercase tracking-[0.35em] text-sanjivani-accent">
+                Sanjivani Group
+              </span>
+              <h1 className="mt-7 text-5xl md:text-7xl xl:text-[5.25rem] font-black tracking-tight leading-[0.98] text-dark">
+                Corporate growth
+                <br />
+                <span className="text-gradient">with long-term vision.</span>
+              </h1>
+              <p className="mt-7 max-w-2xl text-lg md:text-xl text-gray-600 font-light leading-relaxed">
+                A diversified enterprise shaping progress across businesses, innovation, sustainability, and institutional development with discipline and trust.
+              </p>
+              <div className="mt-10 flex flex-col sm:flex-row gap-4">
+                <Link to="/businesses" className="btn-primary">
+                  Explore Businesses <ArrowRight size={18} className="ml-3" />
+                </Link>
+                <Link to="/about" className="btn-secondary">
+                  About the Group
+                </Link>
+              </div>
+              <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-4">
+                {[
+                  { label: 'Authority', value: 'Enterprise-led' },
+                  { label: 'Growth', value: 'Multi-sector' },
+                  { label: 'Stability', value: 'Long-term' },
+                  { label: 'Vision', value: 'Future-ready' }
+                ].map((item) => (
+                  <div key={item.label} className="rounded-[20px] border border-gray-200 bg-white px-5 py-5 shadow-[0_8px_30px_rgba(0,0,0,0.05)]">
+                    <div className="text-[10px] font-black uppercase tracking-[0.3em] text-gray-400">{item.label}</div>
+                    <div className="mt-2 text-sm font-bold tracking-tight text-sanjivani-green">{item.value}</div>
+                  </div>
+                ))}
+              </div>
+            </motion.div>
+
+            <motion.div
               initial={{ opacity: 0, y: 30 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.3 }}
-              className="text-6xl md:text-8xl font-black mb-8 leading-[1.1] tracking-tighter"
+              transition={{ duration: 0.8, delay: 0.1 }}
+              className="relative"
             >
-              Presence That <br /> 
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-sanjivani-accent to-green-300">
-                Makes A Difference.
-              </span>
-            </motion.h1>
-            
-            <motion.p 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.5 }}
-              className="text-xl md:text-2xl mb-12 max-w-3xl mx-auto text-gray-300 font-light leading-relaxed"
-            >
-              A diversified conglomerate driving growth across vital sectors of the economy. From Agriculture to Information Technology.
-            </motion.p>
-            
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8, delay: 0.7 }}
-              className="flex flex-col sm:flex-row justify-center gap-6"
-            >
-              <Link to="/sectors" className="px-12 py-5 bg-sanjivani-accent text-white font-bold rounded-full hover:bg-white hover:text-sanjivani-green hover:shadow-[0_0_30px_rgba(45,106,79,0.5)] transition-all flex items-center justify-center group">
-                Our Ecosystem <ArrowRight className="ml-2 group-hover:translate-x-2 transition-transform" size={20} />
-              </Link>
-              <Link to="/about" className="px-12 py-5 border-2 border-white/30 text-white font-bold rounded-full hover:bg-white/10 backdrop-blur-sm transition-all">
-                The Legacy
-              </Link>
+              <div className="absolute -inset-6 rounded-[32px] bg-white/70 blur-2xl" />
+              <div className="relative rounded-[28px] border border-gray-200 bg-white p-3 shadow-[0_20px_60px_rgba(31,41,55,0.10)]">
+                <img
+                  src={homeHeroImage}
+                  alt="Sanjivani Group hero"
+                  className="w-full rounded-[24px] object-cover"
+                />
+              </div>
             </motion.div>
-          </motion.div>
+          </div>
         </div>
-
-        <motion.div 
-          style={{ opacity }}
-          animate={{ y: [0, 10, 0] }}
-          transition={{ duration: 2, repeat: Infinity }}
-          className="absolute bottom-10 left-1/2 -translate-x-1/2 text-white/50 flex flex-col items-center"
-        >
-          <span className="text-[10px] uppercase tracking-[0.3em] mb-2 font-bold">Scroll to Explore</span>
-          <ChevronDown size={20} />
-        </motion.div>
-        
-        {/* Particle-like elements */}
-        {[...Array(5)].map((_, i) => (
-          <motion.div
-            key={i}
-            animate={{
-              y: [0, -100, 0],
-              x: [0, 25, 0],
-              opacity: [0.1, 0.3, 0.1]
-            }}
-            transition={{
-              duration: 10,
-              repeat: Infinity,
-              delay: 5
-            }}
-            className="absolute w-2 h-2 bg-sanjivani-accent rounded-full blur-sm"
-            style={{
-              left: `${i * 10}%`,
-              top: `${i * 10}%`
-            }}
-          />
-        ))}
       </section>
 
-      {/* Stats Section - Ultimate Glassmorphism */}
-      <section className="relative z-20 py-20 -mt-24">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-8 bg-white">
+        <div className="section-shell">
           <motion.div 
-            initial={{ opacity: 0, y: 50 }}
+            initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="grid grid-cols-2 md:grid-cols-4 gap-4 p-8 bg-white/80 backdrop-blur-2xl rounded-[3rem] shadow-[0_32px_64px_rgba(0,0,0,0.1)] border border-white/20"
+            className="grid grid-cols-2 md:grid-cols-4 gap-4 rounded-[28px] border border-gray-200 bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.05)]"
           >
             {[
               { label: 'Years of Trust', value: '64+', icon: Award },
-              { label: 'Core Sectors', value: '12+', icon: Rocket },
+              { label: 'Businesses', value: '12+', icon: BriefcaseBusiness },
               { label: 'Group Members', value: '32k+', icon: Users },
-              { label: 'Growth Index', value: '150%', icon: TrendingUp }
+              { label: 'Growth Focus', value: 'Long-term', icon: TrendingUp }
             ].map((stat, i) => (
-              <div key={i} className={`text-center p-6 ${i !== 0 ? 'md:border-l border-gray-100' : ''}`}>
-                <motion.div 
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ type: "spring", stiffness: 100, delay: i * 0.1 }}
-                  className="w-12 h-12 bg-sanjivani-green/5 text-sanjivani-green rounded-2xl flex items-center justify-center mx-auto mb-4"
-                >
+              <div key={i} className={`p-5 ${i !== 0 ? 'md:border-l border-gray-100' : ''}`}>
+                <div className="w-12 h-12 bg-sanjivani-light text-sanjivani-accent rounded-2xl flex items-center justify-center mb-4">
                   <stat.icon size={24} />
-                </motion.div>
-                <div className="text-4xl font-black text-sanjivani-green mb-1">{stat.value}</div>
-                <div className="text-[10px] text-gray-400 uppercase tracking-[0.2em] font-black">{stat.label}</div>
+                </div>
+                <div className="text-3xl md:text-4xl font-black text-sanjivani-green mb-1">{stat.value}</div>
+                <div className="text-[10px] text-gray-400 uppercase tracking-[0.25em] font-black">{stat.label}</div>
               </div>
             ))}
           </motion.div>
         </div>
       </section>
 
-      {/* Founder Section - Ultimate Parallax */}
-      <section className="py-40 bg-white relative overflow-hidden">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <section className="py-28 bg-sanjivani-light">
+        <div className="section-shell">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-10 mb-14"
+          >
+            <div>
+              <span className="inline-block px-4 py-1 mb-6 text-[10px] font-black tracking-[0.4em] uppercase text-sanjivani-accent border border-sanjivani-accent/20 rounded-full">
+                Businesses & Products
+              </span>
+              <h2 className="text-5xl md:text-7xl font-black text-dark tracking-tight mb-6">
+                Built across verticals
+              </h2>
+              <p className="text-xl text-gray-500 max-w-3xl font-light leading-relaxed">
+                Explore our core businesses and the products that support institutional growth.
+              </p>
+            </div>
+            <Link to="/businesses" className="btn-secondary">
+              View all businesses
+            </Link>
+          </motion.div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+            <div className="lg:col-span-4 rounded-[20px] border border-gray-200 bg-white p-6 shadow-[0_8px_30px_rgba(0,0,0,0.05)]">
+              <div className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-400 mb-4">Verticals</div>
+              <div className="space-y-2">
+                {sectors.map((s) => (
+                  <button
+                    key={s.id}
+                    onClick={() => setActiveSectorId(s.id)}
+                    className={`w-full text-left p-4 rounded-[16px] transition-all flex items-center justify-between group ${
+                      activeSectorId === s.id ? 'bg-sanjivani-light border border-sanjivani-accent/15' : 'hover:bg-sanjivani-light'
+                    }`}
+                  >
+                    <div>
+                      <div className={`text-sm font-black tracking-tight ${activeSectorId === s.id ? 'text-sanjivani-green' : 'text-gray-700'}`}>
+                        {s.title}
+                      </div>
+                      <div className="text-xs text-gray-500 line-clamp-1">{s.description}</div>
+                    </div>
+                    <ArrowRight size={16} className={`transition-transform ${activeSectorId === s.id ? 'text-sanjivani-accent translate-x-0' : 'text-gray-300 group-hover:translate-x-1'}`} />
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <div className="lg:col-span-8">
+              <AnimatePresence mode="wait">
+                <motion.div
+                  key={activeSectorId}
+                  initial={{ opacity: 0, y: 16 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -10 }}
+                  transition={{ duration: 0.5, ease: 'easeOut' }}
+                  className="rounded-[24px] overflow-hidden border border-gray-200 shadow-[0_8px_30px_rgba(0,0,0,0.05)] bg-white"
+                >
+                  <div className="relative h-72 overflow-hidden">
+                    <img src={activeSector?.image} alt={activeSector?.title} className="w-full h-full object-cover" />
+                    <div className="absolute inset-0 bg-gradient-to-r from-[#1f2937]/78 via-[#1f2937]/32 to-transparent" />
+                    <div className="absolute bottom-0 left-0 right-0 p-10">
+                      <div className="text-white text-4xl md:text-5xl font-black tracking-tight mb-3">
+                        {activeSector?.title}
+                      </div>
+                      <div className="text-white/85 text-lg font-light max-w-2xl mb-6">
+                        {activeSector?.details}
+                      </div>
+                      <div className="flex flex-col sm:flex-row gap-4">
+                        <Link to={`/businesses/${activeSectorId}`} className="btn-primary">
+                          Explore Sector <ArrowRight size={18} />
+                        </Link>
+                        <Link to="/contact" className="btn-secondary bg-white/92 text-sanjivani-green border-white/50">
+                          Partner With Us
+                        </Link>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="p-10">
+                    <div className="flex items-end justify-between gap-6 mb-8">
+                      <div>
+                        <div className="text-[10px] font-black uppercase tracking-[0.4em] text-gray-400 mb-2">Products</div>
+                        <div className="text-2xl md:text-3xl font-black text-sanjivani-green tracking-tight">
+                          Featured from {activeSector?.title}
+                        </div>
+                      </div>
+                      <Link to="/businesses" className="text-[10px] font-black uppercase tracking-[0.3em] text-sanjivani-accent hover:underline underline-offset-4">
+                        View All Businesses
+                      </Link>
+                    </div>
+
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                      {activeProducts.map((p) => (
+                        <motion.div
+                          key={p.id}
+                          whileHover={{ y: -8 }}
+                          className="rounded-[20px] overflow-hidden border border-gray-200 shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)] transition-all bg-white group"
+                        >
+                          <div className="h-36 overflow-hidden">
+                            <img src={p.image} alt={p.name} className="w-full h-full object-cover transition-transform duration-700 group-hover:scale-110" />
+                          </div>
+                          <div className="p-5">
+                            <div className="text-[10px] font-black uppercase tracking-[0.35em] text-gray-400 mb-2">{p.category}</div>
+                            <div className="text-lg font-black text-sanjivani-green mb-2 tracking-tight">{p.name}</div>
+                            <div className="text-sm text-gray-500 font-light leading-relaxed line-clamp-2">{p.description}</div>
+                          </div>
+                        </motion.div>
+                      ))}
+                    </div>
+                  </div>
+                </motion.div>
+              </AnimatePresence>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="py-28 bg-white">
+        <div className="section-shell">
           <div className="flex flex-col lg:flex-row items-center gap-24">
             <motion.div 
               initial={{ opacity: 0, scale: 0.8 }}
@@ -161,30 +249,22 @@ const Home: React.FC = () => {
               transition={{ duration: 1 }}
               className="lg:w-1/2 relative"
             >
-              <div className="relative z-10 rounded-[3rem] overflow-hidden shadow-[0_50px_100px_rgba(0,0,0,0.2)] aspect-[4/5]">
+              <div className="relative z-10 rounded-[24px] overflow-hidden border border-gray-200 shadow-[0_20px_60px_rgba(31,41,55,0.10)] aspect-[4/5] bg-white p-3">
                 <img 
                   src={founderImage} 
                   alt="Founder" 
-                  className="w-full h-full object-cover transition-transform duration-700 hover:scale-110"
+                  className="w-full h-full object-cover rounded-[20px]"
                 />
               </div>
-              <motion.div 
-                animate={{ 
-                  rotate: [0, 360],
-                  scale: [1, 1.1, 1]
-                }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="absolute -top-12 -left-12 w-48 h-48 border-[20px] border-sanjivani-accent/5 rounded-full -z-0"
-              />
               <motion.div 
                 initial={{ opacity: 0, x: 50 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                className="absolute -bottom-10 -right-10 bg-sanjivani-green text-white p-10 rounded-[2rem] shadow-2xl z-20 max-w-xs"
+                className="absolute -bottom-8 -right-4 bg-white p-8 rounded-[20px] shadow-[0_20px_50px_rgba(0,0,0,0.12)] z-20 max-w-xs border border-gray-200"
               >
-                <Shield className="mb-4 text-sanjivani-accent" size={32} />
-                <h4 className="text-xl font-bold mb-2">Visionary Leadership</h4>
-                <p className="text-sm text-green-100 font-light italic leading-relaxed">
+                <Shield className="mb-4 text-sanjivani-accent" size={28} />
+                <h4 className="text-xl font-black text-sanjivani-green mb-2">Visionary Leadership</h4>
+                <p className="text-sm text-gray-500 font-light italic leading-relaxed">
                   "Holistic growth and prosperity for everyone has always been my core philosophy."
                 </p>
               </motion.div>
@@ -198,7 +278,7 @@ const Home: React.FC = () => {
               className="lg:w-1/2"
             >
               <span className="inline-block px-4 py-1 mb-6 text-[10px] font-black tracking-[0.4em] uppercase text-sanjivani-accent border border-sanjivani-accent/20 rounded-full">The Founder's Legacy</span>
-              <h2 className="text-5xl md:text-7xl font-black text-sanjivani-green mb-10 leading-tight tracking-tighter">
+              <h2 className="text-5xl md:text-7xl font-black text-dark mb-10 leading-tight tracking-tight">
                 Late Sahakar Maharshi <br />
                 <span className="text-sanjivani-accent">Shri Shankarrao Kolhe</span>
               </h2>
@@ -215,22 +295,21 @@ const Home: React.FC = () => {
                   <div className="w-12 h-1 bg-sanjivani-accent"></div>
                 </div>
               </div>
-              <Link to="/about" className="btn-primary px-12 py-5 font-bold rounded-full inline-block shadow-2xl shadow-green-900/20">Read Full History</Link>
+              <Link to="/about" className="btn-primary">Read Full History</Link>
             </motion.div>
           </div>
         </div>
       </section>
 
-      {/* Sectors Preview - Ultimate Grid */}
-      <section className="py-40 bg-sanjivani-light relative">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <section className="py-28 bg-sanjivani-light">
+        <div className="section-shell">
           <motion.div 
             initial={{ opacity: 0, y: 30 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             className="text-center mb-24"
           >
-            <h2 className="text-5xl md:text-7xl font-black text-sanjivani-green mb-8 tracking-tighter">Our Core Ecosystem</h2>
+            <h2 className="text-5xl md:text-7xl font-black text-dark mb-8 tracking-tight">Our Core Ecosystem</h2>
             <p className="text-xl text-gray-500 max-w-3xl mx-auto font-light leading-relaxed">
               Operating in sectors that define the future. From sustainable agriculture to high-tech digital solutions.
             </p>
@@ -244,8 +323,8 @@ const Home: React.FC = () => {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.1 }}
-                whileHover={{ y: -20 }}
-                className="group relative bg-white rounded-[2.5rem] overflow-hidden shadow-xl hover:shadow-[0_40px_80px_rgba(0,0,0,0.15)] transition-all duration-500"
+                whileHover={{ y: -8 }}
+                className="group relative bg-white rounded-[20px] overflow-hidden border border-gray-200 shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)] transition-all duration-300"
               >
                 <div className="h-64 overflow-hidden relative">
                   <img 
@@ -253,23 +332,20 @@ const Home: React.FC = () => {
                     alt={sector.title} 
                     className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
                   />
-                  <div className="absolute inset-0 bg-gradient-to-t from-sanjivani-green to-transparent opacity-60"></div>
-                  <div className="absolute top-6 right-6">
-                    <div className="w-10 h-10 bg-white/20 backdrop-blur-md rounded-full flex items-center justify-center text-white">
-                      <ArrowRight size={16} className="-rotate-45 group-hover:rotate-0 transition-transform duration-500" />
-                    </div>
-                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-[#1f2937]/35 to-transparent" />
                 </div>
                 <div className="p-10 relative">
-                  <h3 className="text-2xl font-black text-sanjivani-green mb-4 group-hover:text-sanjivani-accent transition-colors">{sector.title}</h3>
+                  <Link to={`/businesses/${sector.id}`}>
+                    <h3 className="text-2xl font-black text-sanjivani-green mb-4 group-hover:text-sanjivani-accent transition-colors">{sector.title}</h3>
+                  </Link>
                   <p className="text-gray-500 text-sm leading-relaxed mb-8 line-clamp-3 font-light">
                     {sector.description}
                   </p>
                   <Link 
-                    to={`/sectors#${sector.id}`} 
+                    to={`/businesses/${sector.id}`} 
                     className="inline-flex items-center text-[10px] font-black uppercase tracking-[0.2em] text-sanjivani-accent group-hover:gap-2 transition-all"
                   >
-                    Explore Sector <ChevronDown size={12} className="-rotate-90" />
+                    Explore Sector <ArrowRight size={14} className="ml-2" />
                   </Link>
                 </div>
               </motion.div>
@@ -278,15 +354,186 @@ const Home: React.FC = () => {
         </div>
       </section>
 
-      {/* Ultimate CTA Section */}
-      <section className="py-40 bg-dark relative overflow-hidden">
+      <section className="py-28 bg-white">
+        <div className="section-shell">
+          <motion.div 
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <h2 className="text-4xl md:text-6xl font-black text-dark mb-6 tracking-tight">
+              Product Showcase
+            </h2>
+            <p className="text-xl text-gray-500 max-w-3xl mx-auto font-light leading-relaxed">
+              A glimpse of our diversified products across sectors — crafted with quality and innovation.
+            </p>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {products.slice(0, 9).map((p, i) => (
+              <motion.div
+                key={p.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.1 }}
+                whileHover={{ y: -8 }}
+                className="relative rounded-[20px] overflow-hidden border border-gray-200 shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)] bg-white group"
+              >
+                <img 
+                  src={p.image} 
+                  alt={p.name} 
+                  className="w-full h-64 object-cover transition-transform duration-700 group-hover:scale-110" 
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent" />
+                <div className="absolute bottom-0 left-0 right-0 p-6">
+                  <div className="text-white text-[10px] uppercase tracking-[0.35em] font-black mb-2">{p.category}</div>
+                  <div className="text-white text-2xl font-black tracking-tight">{p.name}</div>
+                  <div className="text-white/80 text-sm line-clamp-2">{p.description}</div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-28 bg-sanjivani-light">
+        <div className="section-shell">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-8 mb-14"
+          >
+            <div>
+              <span className="inline-block px-4 py-1 mb-6 text-[10px] font-black tracking-[0.4em] uppercase text-sanjivani-accent border border-sanjivani-accent/20 rounded-full">
+                Media
+              </span>
+              <h2 className="text-5xl md:text-7xl font-black text-dark tracking-tight mb-4">
+                Stories & Updates
+              </h2>
+              <p className="text-xl text-gray-500 max-w-2xl font-light leading-relaxed">
+                News, milestones, and initiatives across the Group.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {NEWS_CATEGORIES.map((c) => (
+                <button
+                  key={c}
+                  onClick={() => setActiveNewsCategory(c)}
+                  className={`px-5 py-3 rounded-[12px] text-[11px] font-black uppercase tracking-[0.25em] transition-all border ${
+                    activeNewsCategory === c ? 'bg-sanjivani-green text-white border-sanjivani-green shadow-[0_8px_24px_rgba(62,42,31,0.15)]' : 'bg-white text-gray-500 border-gray-200 hover:text-sanjivani-green'
+                  }`}
+                >
+                  {c}
+                </button>
+              ))}
+            </div>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {filteredNews.map((item, i) => (
+              <motion.div
+                key={item.id}
+                initial={{ opacity: 0, y: 30 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                whileHover={{ y: -10 }}
+                className="rounded-[2.5rem] bg-white border border-gray-100 shadow-sm hover:shadow-xl transition-all p-10"
+              >
+                <div className="flex items-center justify-between gap-4 mb-6">
+                  <div className="text-[10px] font-black uppercase tracking-[0.35em] text-sanjivani-accent">{item.category}</div>
+                  <div className="text-xs text-gray-400 font-bold">{item.date}</div>
+                </div>
+                <div className="text-2xl font-black text-sanjivani-green tracking-tight mb-4">{item.title}</div>
+                <div className="text-gray-500 font-light leading-relaxed mb-8">{item.excerpt}</div>
+                <Link to="/newsroom" className="inline-flex items-center text-[10px] font-black uppercase tracking-[0.3em] text-sanjivani-accent hover:gap-2 transition-all">
+                  Read More <ArrowRight size={14} />
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-28 bg-white">
+        <div className="section-shell">
+          <motion.div
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="flex flex-col lg:flex-row items-start lg:items-end justify-between gap-10 mb-14"
+          >
+            <div>
+              <span className="inline-block px-4 py-1 mb-6 text-[10px] font-black tracking-[0.4em] uppercase text-sanjivani-accent border border-sanjivani-accent/20 rounded-full">
+                Responsible Growth
+              </span>
+              <h2 className="text-5xl md:text-7xl font-black text-dark tracking-tight mb-6">
+                Performance with Principles
+              </h2>
+              <p className="text-xl text-gray-500 max-w-3xl font-light leading-relaxed">
+                We build durable businesses by integrating sustainability, governance, and disciplined value creation.
+              </p>
+            </div>
+            <Link to="/businesses" className="btn-secondary px-10 py-4">
+              Explore businesses <ArrowRight size={18} className="inline-block ml-3" />
+            </Link>
+          </motion.div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[
+              {
+                title: 'Sustainability',
+                description: 'Environmental efficiency and community programs designed for long-term outcomes.',
+                href: '/sustainability',
+                icon: Leaf
+              },
+              {
+                title: 'Governance',
+                description: 'Clear policies, accountability, and risk discipline that scales trust.',
+                href: '/governance',
+                icon: Scale
+              },
+              {
+                title: 'Investors',
+                description: 'A portfolio approach focused on resilience, performance, and transparency.',
+                href: '/investors',
+                icon: BarChart3
+              }
+            ].map((card, i) => (
+              <motion.div
+                key={card.title}
+                initial={{ opacity: 0, y: 24 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true }}
+                transition={{ delay: i * 0.08 }}
+                whileHover={{ y: -10 }}
+                className="rounded-[20px] bg-white border border-gray-200 shadow-[0_8px_30px_rgba(0,0,0,0.05)] hover:shadow-[0_20px_50px_rgba(0,0,0,0.12)] transition-all p-10"
+              >
+                <div className="w-16 h-16 rounded-2xl bg-sanjivani-light text-sanjivani-green flex items-center justify-center mb-7">
+                  <card.icon size={28} />
+                </div>
+                <div className="text-2xl font-black text-sanjivani-green tracking-tight mb-4">{card.title}</div>
+                <div className="text-gray-500 font-light leading-relaxed mb-8">{card.description}</div>
+                <Link to={card.href} className="inline-flex items-center text-[10px] font-black uppercase tracking-[0.3em] text-sanjivani-accent hover:gap-2 transition-all">
+                  Learn more <ArrowRight size={14} className="ml-2" />
+                </Link>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-28 bg-sanjivani-green relative overflow-hidden">
         <motion.div 
           animate={{ 
             scale: [1, 1.2, 1],
             opacity: [0.1, 0.2, 0.1]
           }}
           transition={{ duration: 10, repeat: Infinity }}
-          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-sanjivani-accent rounded-full blur-[150px] -z-0"
+          className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-sanjivani-highlight rounded-full blur-[160px] -z-0"
         />
         
         <div className="max-w-4xl mx-auto px-4 text-center relative z-10">
@@ -296,21 +543,20 @@ const Home: React.FC = () => {
             viewport={{ once: true }}
           >
             <h2 className="text-5xl md:text-8xl font-black text-white mb-10 tracking-tighter">
-              Join the <br /> 
-              <span className="text-transparent bg-clip-text bg-gradient-to-r from-green-400 to-sanjivani-accent">
-                Sanjivani Future.
+              Build the next <br /> 
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-white to-[#d7f0a6]">
+                chapter with us.
               </span>
             </h2>
-            <p className="text-xl text-gray-400 mb-16 font-light leading-relaxed">
-              We are constantly evolving, innovating, and expanding. <br /> 
-              Be a part of a legacy that builds for the next generation.
+            <p className="text-xl text-white/75 mb-16 font-light leading-relaxed">
+              We continue to evolve across businesses, innovation, and long-term development.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-8">
-              <Link to="/contact" className="px-14 py-6 bg-white text-sanjivani-green font-black rounded-full hover:scale-105 hover:shadow-[0_0_50px_rgba(255,255,255,0.3)] transition-all">
+              <Link to="/contact" className="btn-secondary bg-white text-sanjivani-green border-white">
                 Partner With Us
               </Link>
-              <Link to="/media" className="px-14 py-6 border-2 border-white/20 text-white font-black rounded-full hover:bg-white/10 transition-all">
-                Latest News
+              <Link to="/newsroom" className="inline-flex items-center justify-center px-6 py-3 rounded-[12px] border border-white/20 text-white font-semibold hover:bg-white/10 transition-all">
+                Latest Updates
               </Link>
             </div>
           </motion.div>
